@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+<title>View All JobSeekers</title>
+</h:head> 
+<body bgcolor = "lightblue"> 
+
+<ui:include src="/index.xhtml" />
+
+<h3 align='center'><u>View All JobSeekers</u></h3>
+
+<center>
+
+<h:dataTable value="#{jsbean.jslist}" var="js" border="2">
+
+<h:column>
+<f:facet name="header">ID</f:facet>
+#{js.id}
+</h:column>
+
+<h:column>
+<f:facet name="header">NAME</f:facet>
+#{js.name}
+</h:column>
+
+<h:column>
+<f:facet name="header">GENDER</f:facet>
+#{js.gender}
+</h:column>
+
+
+<h:column>
+<f:facet name="header">SALARY</f:facet>
+#{js.salary}
+</h:column>
+
+<h:column>
+<f:facet name="header">EMAIL</f:facet>
+#{js.email}
+</h:column>
+
+
+<h:column>
+<f:facet name="header">CONTACT</f:facet>
+#{js.contact}
+</h:column>
+
+<h:column>
+<f:facet name="header">Action</f:facet>
+<h:form>
+<h:commandLink value="Delete" action="#{jsbean.delete(js.id)}"/>
+</h:form>
+</h:column>
+
+
+</h:dataTable>
+</center>
+</body> 
+</html>

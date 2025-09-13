@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+<title>Post a Job</title>
+<style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('resources/images/addj.jpeg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 90%;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+        }
+        
+        h3 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        
+        h:inputText, h:selectOneRadio, h:commandButton {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .button:hover {
+            background-color: #0056b3;
+        }
+        
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</h:head> 
+<body> 
+<div class="container">
+    <h:form>
+        <h3>Add a Job</h3>
+        
+        <h:panelGrid columns="3" cellpadding="5">
+            <h:outputLabel for="rolename" value="Rolename"/>
+            <h:inputText id="rolename" required="true" requiredMessage="Enter rolename" value="#{jobbean.rolename}" />
+            <h:message for="rolename" styleClass="error"/>
+
+            <h:outputLabel for="roletype" value="Roletype"/>
+            <h:inputText id="roletype" required="true" requiredMessage="Enter roletype" value="#{jobbean.roletype}" />
+            <h:message for="roletype" styleClass="error"/>
+
+            <h:outputLabel for="description" value="Description"/>
+            <h:inputText id="description" required="true" requiredMessage="Enter description" value="#{jobbean.description}" />
+            <h:message for="description" styleClass="error"/>
+
+            <h:outputLabel for="Company" value="Company"/>
+            <h:inputText id="Company" required="true" requiredMessage="Enter Company" value="#{jobbean.company}" />
+            <h:message for="Company" styleClass="error"/>
+
+            <h:outputLabel for="annualctc" value="Annual CTC"/>
+            <h:inputText id="annualctc" required="true" requiredMessage="Enter annualctc" value="#{jobbean.annualctc}" />
+            <h:message for="annualctc" styleClass="error"/>
+
+            <h:outputLabel for="graduation" value="Choose graduation type"/>
+            <h:selectOneRadio id="graduation" required="true" requiredMessage="Select graduation" value="#{jobbean.graduation}"  >
+                <f:selectItem itemLabel="B.tech" itemValue="B.tech" />
+                <f:selectItem itemLabel="Bca" itemValue="Bca" />
+                <f:selectItem itemLabel="B.Sc" itemValue="B.Sc" />
+                <f:selectItem itemLabel="B.com" itemValue="B.com" />
+            </h:selectOneRadio>
+            <h:message for="graduation" styleClass="error"/>
+
+            <h:outputLabel for="skill" value="Skills required"/>
+            <h:inputText id="skill" required="true" requiredMessage="Enter skill" value="#{jobbean.skill}" />
+            <h:message for="skill" styleClass="error"/>
+
+            <h:outputLabel for="location" value="Location"/>
+            <h:inputText id="location" required="true" requiredMessage="Enter location" value="#{jobbean.location}" />
+            <h:message for="location" styleClass="error"/>
+        </h:panelGrid>
+
+        <h:commandButton id="add" class="button" value="Submit" action="#{jobbean.add()}" />
+        <h:message for="add" styleClass="error" />
+        
+        
+        
+    </h:form>
+    
+</div>
+</body> 
+</html>

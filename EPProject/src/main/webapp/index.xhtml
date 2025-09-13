@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title>JSF Application</title>
+   
+    
+    <style type="text/css">
+        body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    
+    
+    		background-image: url('resources/images/chess.jpg'); 
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    padding: 20px 0;
+    background-color: #ecf0f1;
+    margin: 0;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    background-color: #00ffff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.navbar form {
+    display: inline-block;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;  /* This removes the underline */
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.navbar a:hover {
+    background-color: #2980b9;
+}
+
+.navbar .nav-link {
+    text-decoration: none;
+    color: inherit; /* Ensure the link inherits the color from its parent */
+}
+
+
+@media screen and (max-width: 600px) {
+    .navbar a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 5px 0;
+    }
+}
+
+        
+       
+    </style>
+    
+</h:head> 
+<body> 
+
+<h2>Find You??</h2>
+
+<div class="navbar">
+
+    <h:form>
+        <h:commandLink action="index" value="Home" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp;
+        <h:commandLink action="jsreg" value="JobSeeker Registration" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp;
+        <h:commandLink action="jobheadreg" value="JobHead Registration" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp;
+        <h:commandLink action="jslogin" value="JobSeeker Login" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp;
+        <h:commandLink action="adminlogin" value="Admin Login" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp;
+        <h:commandLink action="jobheadlogin" value="Recruiter Login" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp; 
+        <h:commandLink action="aboutus.jsp" value="About Us" styleClass="nav-link"/>&nbsp;&nbsp;&nbsp; 
+
+    </h:form>
+</div>
+
+</body> 
+</html>

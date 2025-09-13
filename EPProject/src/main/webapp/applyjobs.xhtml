@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title>Apply Jobs</title>
+</h:head> 
+<body style="background-image: url('resources/images/111.jpeg'); background-size: cover; background-repeat: no-repeat; background-attachment: fixed; font-family: Arial, sans-serif;"> 
+
+    <!-- <ui:include src="/index.xhtml" /> -->
+    <h3 align='center' style="color: #333; font-size: 24px; margin-top: 20px;"><u>Apply Job</u></h3>
+
+    <center>
+        <h:form style="background: rgba(255, 255, 255, 0.8); padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+
+            <h:panelGrid columns="3" cellpadding="5" style="margin-top: 20px;">
+
+                <h:outputLabel for="name" value="Enter Name"/>
+                <h:inputText id="name" required="true" requiredMessage="Enter Name" value="#{apbean.name}"/>
+                <h:message for="name" style="color:red"/>
+
+                <h:outputLabel for="gender" value="Select Gender"/>
+                <h:selectOneRadio id="gender" required="true" requiredMessage="Select Gender" value="#{apbean.gender}">
+                    <f:selectItem itemLabel="Male" itemValue="Male"/>
+                    <f:selectItem itemLabel="Female" itemValue="Female"/>
+                    <f:selectItem itemLabel="Others" itemValue="Others"/>
+                </h:selectOneRadio>
+                <h:message for="gender" style="color:red"/>
+
+                <h:outputLabel for="age" value="Enter Age"/>
+                <h:inputText id="age" required="true" requiredMessage="Enter Age" value="#{apbean.age}"/>
+                <h:message for="age" style="color:red"/>
+
+                <h:outputLabel for="experience" value="Enter Experience"/>
+                <h:inputText id="experience" required="true" requiredMessage="Enter Experience" value="#{apbean.experience}"/>
+                <h:message for="experience" style="color:red"/>
+
+                <h:outputLabel for="email" value="Enter Email"/>
+                <h:inputText id="email" required="true" requiredMessage="Enter Email" value="#{apbean.email}">
+                    <f:validateRegex pattern="^[\w\.-]+@[\w\.-]+\.\w{2,}$" />
+                </h:inputText>
+                <h:message for="email" style="color:red"/>
+
+                <h:outputLabel for="contact" value="Enter Contact"/>
+                <h:inputText id="contact" required="true" requiredMessage="Enter Contact" validatorMessage="Contact No must contains 10 digits only" value="#{apbean.contact}"/>
+                <h:message for="contact" style="color:red"/>
+
+                <h:outputLabel for="Apply"/>
+                <h:commandButton id="Apply" class="button" value="Submit" action="#{apbean.add()}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;"/>
+                <h:message for="Apply"/>
+				
+				
+            </h:panelGrid>
+
+        </h:form>
+    </center>
+
+</body> 
+</html>

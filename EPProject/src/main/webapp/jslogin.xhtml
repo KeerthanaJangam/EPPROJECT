@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+    <title>JobSeeker Login</title>
+
+</h:head>
+
+<body> 
+
+<ui:include src="/index.xhtml" />
+
+<h1 align='center' style="color: white;">JobSeeker Login</h1>
+<br/>
+<br/>
+<center>
+<h:form>
+    <h:panelGrid columns="3" cellpadding="5">
+        <h:outputLabel for="email" value="Enter Email" style="color: white;" />
+        <h:inputText id="email" validatorMessage="Email ID is Mandatory" value="#{jsbean.email}">
+            <f:validateRequired/>
+        </h:inputText>
+        <h:message for="email" style="color:red"/>
+
+        <h:outputLabel for="password" value="Enter Password" style="color: white;" />
+        <h:inputSecret id="password" validatorMessage="Password length must be between 3 and 50" value="#{jsbean.password}">
+            <f:validateRequired minimum="3" maximum="50"/>
+        </h:inputSecret>
+        <h:message for="password" style="color:red"/>
+
+        <h:outputLabel for="login"/>
+        <h:commandButton id="login" class="button" value="Login" action="#{jsbean.validatelogin()}"/>
+        <h:message for="login"/>
+    </h:panelGrid>
+</h:form>
+</center>
+
+</body> 
+</html>

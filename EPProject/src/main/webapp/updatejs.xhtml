@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+<h:head>
+    <title>Update Registration</title>
+    <style>
+        .button {
+            background-color: #008CBA;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            
+        }
+    </style>
+</h:head> 
+<body> 
+<ui:include src="/index.xhtml"/>
+    <h3 align="center"><u>Update Registration</u></h3>
+    <center>
+        <h:form>
+            <h:panelGrid columns="3" cellpadding="5">
+                <h:outputLabel for="id" value="Enter ID" />
+                <h:inputText id="id" required="true" requiredMessage="Enter ID" value="#{jsbean.id}"/>
+                <h:message for="id" style="color:red"/>
+
+                <h:outputLabel for="name" value="Enter Name" />
+                <h:inputText id="name" required="true" requiredMessage="Enter Name" value="#{jsbean.name}" />
+                <h:message for="name" style="color:red"/>
+               
+
+                <h:outputLabel for="salary" value="Enter Salary" />
+                <h:inputText id="salary" required="true" requiredMessage="Enter Salary" validatorMessage="Salary must be min 10000" value="#{jsbean.salary}">
+                <f:validateDoubleRange minimum="10000.0"/>
+                </h:inputText>
+                <h:message for="salary" style="color:red"/>
+
+                <h:outputLabel for="password" value="Enter Password" />
+                <h:inputSecret id="password" required="true" requiredMessage="Enter Password" value="#{jsbean.password}"/>
+                <h:message for="password" style="color:red"/>
+
+                <h:outputLabel for="contact" value="Enter Contact" />
+                <h:inputText id="contact" required="true" requiredMessage="Enter Contact" validatorMessage="Contact No must contains 10 digits only" value="#{jsbean.contact}">
+                <f:validateRegex pattern="[6789][0-9]{9}"/>
+                </h:inputText>
+                <h:message for="contact" style="color:red"/>
+                
+                <h:outputLabel for="update" />
+                <h:commandButton id="update" styleClass="button" value="Submit" action="#{jsbean.update()}"/>
+                <h:message for="update"/>
+            </h:panelGrid>
+        </h:form>
+    </center>
+</body> 
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+  <title>Job Head Registration</title>
+  <h:outputStylesheet library="css" name="jobheadreg.css" />
+
+</h:head> 
+
+<body> 
+  <section>
+  
+  	<center>
+    <h:form>
+    <h3><u>Job Head Registration</u></h3>
+      <h:panelGrid columns="4" cellpadding="5">
+        <h:outputLabel for="id" value="ID" />
+        <h:inputText id="id" required="true" requiredMessage="Enter ID" value="#{jobheadbean.cid}" />
+        <h:message for="id" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="name" value="Name" />
+        <h:inputText id="name" required="true" requiredMessage="Enter name" value="#{jobheadbean.name}" />
+        <h:message for="name" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="username" value="Username" />
+        <h:inputText id="username" required="true" requiredMessage="Enter Username" value="#{jobheadbean.username}" />
+        <h:message for="username" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="company" value="Company" />
+        <h:inputText id="company" required="true" requiredMessage="Enter Company" value="#{jobheadbean.company}" />
+        <h:message for="company" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="email" value="Email" />
+        <h:inputText id="email" required="true" requiredMessage="Enter Email" value="#{jobheadbean.email}" />
+        <h:message for="email" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="password" value="Password" />
+        <h:inputSecret id="password" required="true" requiredMessage="Enter Password" value="#{jobheadbean.password}" />
+        <h:message for="password" style="color:red" />
+        <br/>
+
+        <h:outputLabel for="contact" value="Contact" />
+        <h:inputText id="contact" required="true" requiredMessage="Enter Contact" validatorMessage="Must contain 10 digits only" value="#{jobheadbean.contact}">
+          <f:validateRegex pattern="[6789][0-9]{9}" />
+          <br/>
+        </h:inputText>
+        <h:message for="contact" style="color:red" />
+
+        <h:outputLabel for="Register" />
+        <h:commandButton id="register" class="button" value="Register" action="#{jobheadbean.add()}" />
+        <h:message for="register" />
+      </h:panelGrid>
+    </h:form>
+    </center>
+  </section>
+</body> 
+</html>
